@@ -19,8 +19,20 @@ All lab endpoints operate inside an isolated VirtualBox Internal Network (`SOC-L
 * **Dual-Homed SIEM Routing:** Configured `NetworkManager` and Netplan on Ubuntu Server (`enp0s3` static internal interface + `enp0s8` NAT interface) and optimized boot latency by disabling blocking network-wait services.
 * **Host Firewall Verification:** Validated Layer-2 ARP neighbor resolution and configured granular inbound ICMPv4 firewall rules across Windows Server and Windows Client endpoints.
 
+a dedicated `Corp-Users` Organizational Unit and provisioned standard domain accounts (`jsmith`, `mlindstrom`,`sadam`) alongside a privileged IT administrator account (`aadmin` in `Domain Admins`) to generate realistic authentication telemetry.
+* **Workstation Provisioning & Domain Join:** Upgraded `CLIENT01` (`192.168.50.30`) from Windows Home to Windows Pro via offline KMS edition upgrade, configured `DC01` as primary DNS, joined `corp.local`, and validated dynamic DNS Host (A) record registration.
+* **Baseline Recovery Point:** Captured clean hypervisor snapshots (`02-Active-Directory-Ready`) across `DC01` and `CLIENT01` prior to SIEM agent deployment.
+
+### Phase 2 Verification Evidence
+| Active Directory Users (`Corp-Users` OU) | DNS Forward Lookup Zone (`corp.local`) |
+| :---: | :---: |
+| ![AD Users](diagrams/AD_Users.png) | ![DNS Records](diagrams/Domain_Confirmation.png) |
+
+**Workstation Domain Join Confirmation (`CLIENT01`):**
+![Client Domain Join](diagrams/Client_domain_join.png)
+
 ## Project Roadmap
 - [x] **Phase 1:** VirtualBox provisioning, `SOC-LAN` segmentation, static IP addressing, and baseline snapshots
-- [ ] **Phase 2:** Active Directory Domain Services (`corp.local`) deployment, DNS configuration, and workstation domain join
+- [x] **Phase 2:** Active Directory Domain Services (`corp.local`) deployment, DNS configuration, and workstation domain join
 - [ ] **Phase 3:** SIEM deployment on Ubuntu Server and Sysmon (`SwiftOnSecurity` config) + log forwarder deployment on Windows hosts
 - [ ] **Phase 4:** Adversary simulations (Nmap enumeration, brute-force, credential dumping) and custom SOC detection/triage reports
