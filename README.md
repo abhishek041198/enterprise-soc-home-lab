@@ -31,8 +31,25 @@ a dedicated `Corp-Users` Organizational Unit and provisioned standard domain acc
 **Workstation Domain Join Confirmation (`CLIENT01`):**
 ![Client Domain Join](diagrams/Client_domain_join.png)
 
+## Phase 3: Splunk SIEM Deployment & Endpoint Telemetry (Completed)
+* **Central SIEM Deployment:** Installed Splunk Enterprise on `siem01` (`192.168.50.20`), registered `Splunkd` as a persistent `systemd` boot service, configured TCP receiving port `9997`, and created a dedicated `windows` index.
+* **Sysmon Endpoint Instrumentation:** Deployed Microsoft Sysmon (`Sysmon64.exe`) with the `SwiftOnSecurity` configuration (`sysmonconfig-export.xml`) across both `DC01` and `CLIENT01` for granular process, network, and registry telemetry.
+* **Log Ingestion Pipeline (`inputs.conf`):** Installed the Splunk Universal Forwarder on both Windows endpoints and configured custom `inputs.conf` rules to forward `Security`, `System`, `Application`, `PowerShell/Operational`, and `Sysmon/Operational` (`renderXml = true`) logs to `192.168.50.20:9997`.
+* **Baseline Recovery Point:** Captured clean hypervisor snapshots (`03-SIEM-Telemetry-Active`) across all nodes to support repeatable incident response testing.
+
+### Phase 3 Verification Evidence
+| Splunk SIEM Service Active (`siem01`) | Receiving Port `9997` & `windows` Index |
+| :---: | :---: |
+| ![Splunk Service Active](diagrams/03-splunk-service-active.png) | ![Splunk Receiving and Index](diagrams/03-splunk-receiving-index.png) |
+
+**Live Endpoint Telemetry Ingestion (`index=windows | stats count by host, source`):**
+![Splunk Live Telemetry](diagrams/03-splunk-live-telemetry.png)
+
+---
+
 ## Project Roadmap
-- [x] **Phase 1:** VirtualBox provisioning, `SOC-LAN` segmentation, static IP addressing, and baseline snapshots
-- [x] **Phase 2:** Active Directory Domain Services (`corp.local`) deployment, DNS configuration, and workstation domain join
-- [ ] **Phase 3:** SIEM deployment on Ubuntu Server and Sysmon (`SwiftOnSecurity` config) + log forwarder deployment on Windows hosts
-- [ ] **Phase 4:** Adversary simulations (Nmap enumeration, brute-force, credential dumping) and custom SOC detection/triage reports
+- [x] **Phase 1:** VirtualBox provisioning, `SOC-LAN` segmentation, static IP addressing (`192.168.50.0/24`)
+- [x] **Phase 2:** Active Directory Domain Services (`corp.local`) deployment, DNS configuration, domain join
+- [x] **Phase 3:** SIEM deployment on Ubuntu Server and Sysmon (`SwiftOnSecurity` config) + Universal Forwarder ingestion
+- [ ] **Phase 4:** Adversary simulation (Nmap enumeration, brute-force, credential dumping) and custom Splunk SPL detections
+
