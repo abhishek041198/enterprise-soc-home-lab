@@ -26,10 +26,10 @@ a dedicated `Corp-Users` Organizational Unit and provisioned standard domain acc
 ### Phase 2 Verification Evidence
 | Active Directory Users (`Corp-Users` OU) | DNS Forward Lookup Zone (`corp.local`) |
 | :---: | :---: |
-| ![AD Users](diagrams/AD_Users.png) | ![DNS Records](diagrams/Domain_Confirmation.png) |
+| ![AD Users](Diagram/AD_Users.png) | ![DNS Records](Diagram/Domain_Confirmation.png) |
 
 **Workstation Domain Join Confirmation (`CLIENT01`):**
-![Client Domain Join](diagrams/Client_domain_join.png)
+![Client Domain Join](Diagram/Client_domain_join.png)
 
 ## Phase 3: Splunk SIEM Deployment & Endpoint Telemetry (Completed)
 * **Central SIEM Deployment:** Installed Splunk Enterprise on `siem01` (`192.168.50.20`), registered `Splunkd` as a persistent `systemd` boot service, configured TCP receiving port `9997`, and created a dedicated `windows` index.
