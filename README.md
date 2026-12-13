@@ -40,10 +40,10 @@ a dedicated `Corp-Users` Organizational Unit and provisioned standard domain acc
 ### Phase 3 Verification Evidence
 | Splunk SIEM Service Active (`siem01`) | Receiving Port `9997` & `windows` Index |
 | :---: | :---: |
-| ![Splunk Service Active](diagrams/03-splunk-service-active.png) | ![Splunk Receiving and Index](diagrams/03-splunk-receiving-index.png) |
+| ![Splunk Service Active](SPLUNK-Setup/SPLUNK_SERVICE_RUNNING.png) | ![Splunk Receiving and Index](SPLUNK-Setup/WINDOWS_INDEX.png) |
 
 **Live Endpoint Telemetry Ingestion (`index=windows | stats count by host, source`):**
-![Splunk Live Telemetry](diagrams/03-splunk-live-telemetry.png)
+![Splunk Live Telemetry](SPLUNK-Setup/SIEM_LOGS_BY_DC_CLIENT.png)
 
 ---
 
